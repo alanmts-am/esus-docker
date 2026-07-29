@@ -25,9 +25,9 @@ services:
     stdin_open: true
     tty: true
     ports:
-      - "2740:8080"
-      - "2741:80"
-      - "2742:443"
+      - "2800:8080"
+      - "2801:80"
+      - "2802:443"
     depends_on:
       - db
   db:
@@ -40,6 +40,6 @@ services:
       - POSTGRES_DB=esus
       - POSTGRES_INITDB_ARGS=--auth-host=md5 --auth-local=md5
     ports: 
-      - "2743:5432" 
+      - "2803:5432" 
     volumes:
       - ${ESUS_VOLUME_PATH}/${ESUS_IMAGE}/db:/var/lib/postgresql/data
