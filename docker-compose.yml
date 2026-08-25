@@ -64,7 +64,7 @@ services:
       - db
   db:
     container_name: esus_db
-    image: postgres:18.3-alpine
+    image: postgres:14-alpine
     command: [
       "postgres",
       "-c", "password_encryption=md5",
@@ -76,8 +76,7 @@ services:
       - POSTGRES_PASSWORD=esus
       - POSTGRES_DB=esus
       - POSTGRES_INITDB_ARGS=--auth-host=md5 --auth-local=md5
-      - PGDATA=/var/lib/postgresql/data
-    ports: 
-      - "2803:5432" 
+    ports:
+      - "2803:5432"
     volumes:
       - ${ESUS_VOLUME_PATH}/${ESUS_IMAGE}/db:/var/lib/postgresql
