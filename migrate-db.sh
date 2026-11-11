@@ -21,18 +21,22 @@ SRC="$BASE/$FROM/db"
 DST="$BASE/$TO/db"
 
 [ "$FROM" != "$TO" ] || { echo "Versão de origem e destino são iguais ($TO)." >&2; exit 1; }
-[ -f "$SRC/PG_VERSION" ] || { echo "Banco de origem não encontrado em $SRC" >&2; exit 1; }
-if [ -f "$DST/PG_VERSION" ]; then
-  echo "O destino $DST já tem um banco. Remova-o manualmente se quiser sobrescrever." >&2
-  exit 1
-fi
 if [ "$(docker ps -q --filter name=^esus_db$)" ]; then
   echo "O container esus_db está rodando. Pare o stack (docker compose stop) antes de copiar." >&2
   exit 1
 fi
 
+# O diretório do banco pertence ao uid do postgres (700), então as checagens e a cópia
+# rodam dentro de um container (root).
 echo "Copiando $SRC -> $DST ..."
-docker run --rm -v "$BASE:/v" "$PG_IMAGE" sh -c \
-  "rm -rf '/v/$TO/db' && mkdir -p '/v/$TO/db' && cp -a '/v/$FROM/db/.' '/v/$TO/db/' && rmdir '/v/$TO/db/data' 2>/dev/null; true"
+docker run --rm -v "$BASE:/v" "$PG_IMAGE" sh -c '
+  FROM="$1"; TO="$2"
+  [ -f "/v/$FROM/db/PG_VERSION" ] || { echo "Banco de origem não encontrado em /v/$FROM/db" >&2; exit 1; }
+  if [ -f "/v/$TO/db/PG_VERSION" ]; then
+    echo "O destino já tem um banco. Remova-o manualmente se quiser sobrescrever." >&2; exit 1
+  fi
+  rm -rf "/v/$TO/db" && mkdir -p "/v/$TO/db"
+  cp -a "/v/$FROM/db/." "/v/$TO/db/"
+' _ "$FROM" "$TO"
 
 echo "Pronto. Suba o stack para o PEC aplicar a migration: docker compose up -d"
