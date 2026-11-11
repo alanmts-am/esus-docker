@@ -79,4 +79,4 @@ services:
     ports:
       - "2803:5432"
     volumes:
-      - ${ESUS_VOLUME_PATH}/${ESUS_IMAGE}/db:/var/lib/postgresql
+      - ${ESUS_VOLUME_PATH}/${ESUS_IMAGE}/db:/var/lib/postgresql/data
