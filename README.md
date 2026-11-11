@@ -28,6 +28,17 @@ Inclui, além do e-SUS e do banco, uma pipeline de auditoria de SQL:
 sudo docker compose up -d
 ```
 
+## Atualizando para uma nova versão
+
+Cada versão usa o seu próprio diretório de volumes (`$ESUS_VOLUME_PATH/<versao>`). Para levar o banco da versão anterior para a nova:
+
+1. Atualize `ESUS_IMAGE` e `ESUS_DOWNLOAD_URL` no `.env`.
+2. Pare o stack da versão anterior: `docker compose stop`.
+3. Copie o banco: `./migrate-db.sh <versao_anterior>` (ex.: `./migrate-db.sh 5.5.28`).
+4. Suba o stack: `docker compose up -d`. O `init.sh` roda o instalador do PEC (`pec.jar -continue`), que aplica a migration do schema.
+
+O diretório da versão anterior não é alterado, mas só serve de rollback se o PEC antigo não tiver rodado de novo sobre ele. Faça backup antes se o banco for importante.
+
 ## Portas
 
 | Serviço     | Host  | Container |
