@@ -1,0 +1,8 @@
+# Override opcional: liga TODAS as feature flags do PEC (inclusive as nao lancadas).
+# O 'experimental' e ignorado no perfil prod, entao este arquivo so funciona junto com o docker-compose.dev.yml.
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.experimental.yml up -d --force-recreate pec
+# Voltar ao normal:  docker compose up -d --force-recreate pec
+services:
+  pec:
+    environment:
+      - BRIDGE_FLAGS_EXPERIMENTAL=true

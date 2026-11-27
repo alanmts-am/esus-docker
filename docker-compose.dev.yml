@@ -1,0 +1,12 @@
+# Override opcional: roda o PEC com o perfil dev do Spring (em vez de prod).
+# Efeitos: log de SQL e de br.ufsc.bridge em DEBUG, GraphiQL em /api/graphql,
+# integracoes em URLs de teste/homologacao e analytics desligada.
+# Habilita o BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO (so vale fora de prod).
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --force-recreate pec
+# Voltar ao normal:  docker compose up -d --force-recreate pec
+services:
+  pec:
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      # o perfil dev do jar usa o usuario 'esus'; o banco local usa 'postgres'
+      - SPRING_DATASOURCE_USERNAME=postgres
