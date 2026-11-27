@@ -22,16 +22,10 @@ services:
       - POSTGRES_PORT=5432
       - POSTGRES_DB=esus
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/esus?ApplicationName=${ESUS_PID}
-      # Flags só-piloto do PEC 5.6.5 (em prod 'experimental' é ignorado; cada flag exige a propriedade)
-      - BRIDGE_FLAGS_PILOTOVINCULACAOCUIDADO=true
-      - BRIDGE_FLAGS_PILOTOVINCULACAOCUIDADOODONTO=true
-      - BRIDGE_FLAGS_PILOTOINTEGRACAOREGULACAO=true
-      - BRIDGE_FLAGS_SISTEMASEXTERNOSRNDS=true
-      - BRIDGE_FLAGS_GESTAODOCUMENTOCIDADAO=true
-      - BRIDGE_FLAGS_ACOMPPRENATALPUERPERIOPERFISACSASBTACS=true
-      - BRIDGE_FLAGS_MAPATERRITORIO=true
-      - BRIDGE_FLAGS_APIESUSREGULACAO=true
-      - BRIDGE_FLAGS_ACOMPANHAMENTOCONDICAOSAUDEMARTS=true
+      # Perfil dev: em prod o 'experimental' e ignorado; fora de prod liga todas as flags do PEC
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - BRIDGE_FLAGS_EXPERIMENTAL=true
     privileged: true
     stdin_open: true
     tty: true
