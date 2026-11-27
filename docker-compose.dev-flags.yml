@@ -1,0 +1,10 @@
+# Override opcional: roda o PEC com o perfil dev e liga todas as flags (inclusive as nao lancadas).
+# Em prod (padrao) o 'experimental' e ignorado, por isso o perfil e trocado.
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.dev-flags.yml up -d --force-recreate pec
+# Voltar ao normal:  docker compose up -d --force-recreate pec
+services:
+  pec:
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - BRIDGE_FLAGS_EXPERIMENTAL=true
