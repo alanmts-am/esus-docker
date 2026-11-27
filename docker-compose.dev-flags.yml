@@ -8,3 +8,5 @@ services:
       - SPRING_PROFILES_ACTIVE=dev
       - SPRING_DATASOURCE_USERNAME=postgres
       - BRIDGE_FLAGS_EXPERIMENTAL=true
+      # Treinamento: impede apagar os dados digitados apos 10 dias
+      - BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true
