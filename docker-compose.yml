@@ -22,6 +22,7 @@ services:
       - POSTGRES_PORT=5432
       - POSTGRES_DB=esus
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/esus?ApplicationName=${ESUS_PID}
+      - BRIDGE_FLAGS_EXPERIMENTAL=true
     privileged: true
     stdin_open: true
     tty: true
