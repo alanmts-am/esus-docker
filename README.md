@@ -28,6 +28,24 @@ Inclui, além do e-SUS e do banco, uma pipeline de auditoria de SQL:
 sudo docker compose up -d
 ```
 
+## Flags de funcionalidades (opcional)
+
+O PEC liga recursos novos por *feature flags* (`bridge.flags.*`). No perfil padrão (`prod`) cada flag precisa da sua propriedade, e as marcadas como piloto só valem em município piloto; o `bridge.flags.experimental` é ignorado em `prod`.
+
+Para estudo local, o `docker-compose.dev-flags.yml` é um override que roda o PEC com o perfil `dev` e liga **todas** as flags, inclusive as ainda não lançadas:
+
+```bash
+# subir com as flags
+docker compose -f docker-compose.yml -f docker-compose.dev-flags.yml up -d --force-recreate pec
+
+# voltar ao normal
+docker compose up -d --force-recreate pec
+```
+
+O override define `SPRING_PROFILES_ACTIVE=dev`, `SPRING_DATASOURCE_USERNAME=postgres` (o perfil `dev` do jar usa `esus`) e `BRIDGE_FLAGS_EXPERIMENTAL=true`.
+
+Efeitos do perfil `dev`: log de SQL e do `br.ufsc.bridge` em `DEBUG` (os logs crescem bastante), GraphiQL em `/api/graphql`, integrações apontando para URLs de teste/homologação e analytics desligada. Não use em produção. O modo de treinamento (`tb_config_sistema`) é independente do perfil.
+
 ## Atualizando para uma nova versão
 
 Cada versão usa o seu próprio diretório de volumes (`$ESUS_VOLUME_PATH/<versao>`). Para levar o banco da versão anterior para a nova:
