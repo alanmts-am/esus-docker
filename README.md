@@ -50,13 +50,13 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose
 docker compose up -d --force-recreate pec
 ```
 
-O `docker-compose.dev.yml` define `SPRING_PROFILES_ACTIVE=dev` e `SPRING_DATASOURCE_USERNAME=postgres` (o perfil `dev` do jar usa o usuário `esus`).
+O `docker-compose.dev.yml` define `SPRING_PROFILES_ACTIVE=dev`, `SPRING_DATASOURCE_USERNAME=postgres` (o perfil `dev` do jar usa o usuário `esus`) e `BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true`.
 
 Efeitos do perfil `dev`: log de SQL e do `br.ufsc.bridge` em `DEBUG` (os logs crescem bastante), GraphiQL em `/api/graphql`, integrações apontando para URLs de teste/homologação e analytics desligada. Não use em produção.
 
 ### Instalação de treinamento
 
-O modo de treinamento (`tb_config_sistema`, `TREINAMENTO`) é independente do perfil do Spring: não envia dados ao Centralizador Nacional e o PEC apaga os dados digitados após 10 dias. O `docker-compose.yml` define `BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true` para impedir essa limpeza, mas **a flag só tem efeito fora de `prod`**, ou seja, com o `docker-compose.dev.yml`.
+O modo de treinamento (`tb_config_sistema`, `TREINAMENTO`) é independente do perfil do Spring: não envia dados ao Centralizador Nacional e o PEC apaga os dados digitados após 10 dias. O `docker-compose.dev.yml` define `BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true` para impedir essa limpeza. **A flag só tem efeito fora de `prod`**, por isso ela fica junto com o perfil `dev` e não no `docker-compose.yml`.
 
 ## Atualizando para uma nova versão
 

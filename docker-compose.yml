@@ -22,8 +22,6 @@ services:
       - POSTGRES_PORT=5432
       - POSTGRES_DB=esus
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/esus?ApplicationName=${ESUS_PID}
-      # Treinamento: impede o PEC de apagar os dados digitados apos 10 dias
-      - BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true
     privileged: true
     stdin_open: true
     tty: true

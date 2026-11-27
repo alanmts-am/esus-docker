@@ -10,3 +10,5 @@ services:
       - SPRING_PROFILES_ACTIVE=dev
       # o perfil dev do jar usa o usuario 'esus'; o banco local usa 'postgres'
       - SPRING_DATASOURCE_USERNAME=postgres
+      # Treinamento: impede o PEC de apagar os dados digitados apos 10 dias (so vale fora de prod)
+      - BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true
