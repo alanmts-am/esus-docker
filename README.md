@@ -42,7 +42,9 @@ docker compose -f docker-compose.yml -f docker-compose.dev-flags.yml up -d --for
 docker compose up -d --force-recreate pec
 ```
 
-O override define `SPRING_PROFILES_ACTIVE=dev`, `SPRING_DATASOURCE_USERNAME=postgres` (o perfil `dev` do jar usa `esus`) e `BRIDGE_FLAGS_EXPERIMENTAL=true`, além de `BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true`, que impede o PEC de apagar após 10 dias os dados digitados numa instalação de treinamento.
+O override define `SPRING_PROFILES_ACTIVE=dev`, `SPRING_DATASOURCE_USERNAME=postgres` (o perfil `dev` do jar usa `esus`) e `BRIDGE_FLAGS_EXPERIMENTAL=true`.
+
+Independente do override, o `docker-compose.yml` já define `BRIDGE_FLAGS_PREVENTCLEARDATABASETREINAMENTO=true`, que impede o PEC de apagar após 10 dias os dados digitados numa instalação de treinamento.
 
 Efeitos do perfil `dev`: log de SQL e do `br.ufsc.bridge` em `DEBUG` (os logs crescem bastante), GraphiQL em `/api/graphql`, integrações apontando para URLs de teste/homologação e analytics desligada. Não use em produção. O modo de treinamento (`tb_config_sistema`) é independente do perfil.
 
